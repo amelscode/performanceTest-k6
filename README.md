@@ -1,1 +1,1 @@
-# loadTest-k6
+# Learning performance test usinfg k6
