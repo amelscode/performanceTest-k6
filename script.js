@@ -5,23 +5,39 @@ import { sleep, check } from 'k6';
 
 export const options = {
   scenarios: {
-    shared_iterations: {
-      executor: 'shared-iterations',
-      vus: 10,
-      iterations: 100,
-      startTime: '0s',
+      shared_iterations: {
+        executor: 'shared-iterations',
+        vus: 10,
+        iterations: 100,
+        startTime: '0s',
+       // exec: 'shared-iterations', // Function to execute for this scenario
+      },
+      per_vu_iterations: {
+        executor: 'per-vu-iterations',
+        vus: 10,
+        iterations: 10,
+        startTime: '10s',
+        //exec: 'per-vu-iterations', // Function to execute for this scenario
+      },
+      ramping_vus: {
+        executor: 'ramping-vus',
+        stages: [
+          { duration: '30s', target: 20 }, //Ramp up to 20 VUs over 30 seconds
+          { duration: '1m30s', target: 10 }, //Ramp down to 10 VUs over 1 minute and 30 seconds
+          { duration: '20s', target: 0 }, //Ramp down to 0 VUs over 20 seconds
+        ],
+       // exec: 'ramping-vus', // Function to execute for this scenario
+       // tags: { name: 'test' },
+      },
     },
-    per_vu_iterations: {
-      executor: 'per-vu-iterations',
-      vus: 10,
-      iterations: 10,
-      startTime: '10s',
-    }
-  }
+    thresholds: {
+          http_req_duration: ['p(95)<400'],
+          http_req_failed: ['rate<0.01'],
+    },
 };
 
 export default function() {
-  http.get('https://quickpizza.grafana.com');
-  //check(res, { "status is 200": (res) => res.status === 200 });
+  const res =http.get('https://quickpizza.grafana.com');
+  check(res, { "status is 200": (res) => res.status === 200 });
   sleep(1);
 }
