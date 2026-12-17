@@ -1,7 +1,6 @@
 import http from 'k6/http';
 import { sleep, check } from 'k6';
-import { htmlReport } from "https://raw.githubusercontent.com/benc-uk/k6-reporter/main/dist/bundle.js";
-import { textSummary } from "https://jslib.k6.io/k6-summary/0.1.0/index.js";
+import { createHandleSummary } from './helpers/helper.js';
 
 //k6chaijs is a plugin for k6 that allows you to use the Chai assertion library in your k6 test scripts. It provides a set of assertion functions that you can use to validate the responses from your HTTP requests and other test conditions.
 // import { describe, expect } from 'https://jslib.k6.io/k6chaijs/4.5.0.1/index.js'
@@ -46,9 +45,4 @@ export default function() {
 }
 
 // Automatically runs after all scenarios complete
-export function handleSummary(data) {
-  return {
-    "summary.html": htmlReport(data),
-    stdout: textSummary(data, { indent: " ", enableColors: true }), // Keeps terminal output
-  };
-}
+export const handleSummary = createHandleSummary('load-test');

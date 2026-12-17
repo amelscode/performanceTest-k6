@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# Generated k6 reports
+reports/*.html
+
+# k6 output files
+*.json
+*.csv
+
+# Local environment files
+.env
+.env.*
+
+config/env.js
